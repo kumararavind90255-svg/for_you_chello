@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, Chelo 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --rose: #c9607a;
+    --rose-light: #f2d4db;
+    --rose-pale: #fdf0f3;
+    --blush: #f7c5d0;
+    --cream: #fefaf8;
+    --text-dark: #3a1f2a;
+    --text-mid: #7a4a5a;
+    --text-soft: #b88a97;
+    --gold: #d4a96a;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    font-family: 'Jost', sans-serif;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* HEARTS */
+  .hearts-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .heart-particle {
+    position: absolute; bottom: -40px;
+    opacity: 0; animation: floatHeart linear infinite;
+  }
+  @keyframes floatHeart {
+    0% { transform: translateY(0) scale(0.6); opacity: 0; }
+    10% { opacity: 0.45; }
+    85% { opacity: 0.25; }
+    100% { transform: translateY(-110vh) scale(1.1); opacity: 0; }
+  }
+
+  /* LAYOUT */
+  .section {
+    position: relative; z-index: 1;
+    padding: 70px 22px;
+    max-width: 660px;
+    margin: 0 auto;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 60px 22px;
+  }
+  .bloom {
+    position: relative; width: 120px; height: 120px;
+    margin-bottom: 36px;
+  }
+  .bloom::before {
+    content: '';
+    position: absolute; inset: 0; border-radius: 50%;
+    background: radial-gradient(circle, var(--blush) 0%, var(--rose-light) 60%, transparent 75%);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  .bloom .icon {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 50px;
+    animation: hb 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:.7} 50%{transform:scale(1.15);opacity:1} }
+  @keyframes hb { 0%,100%{transform:scale(1)} 14%{transform:scale(1.15)} 28%{transform:scale(1)} 42%{transform:scale(1.08)} 56%{transform:scale(1)} }
+
+  .eyebrow {
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 9vw, 62px);
+    font-weight: 300; line-height: 1.15;
+    color: var(--text-dark); margin-bottom: 22px;
+  }
+  h1 em { font-style: italic; color: var(--rose); }
+  .hero-sub {
+    font-size: 15px; font-weight: 300;
+    color: var(--text-mid); line-height: 1.85;
+    max-width: 400px; margin: 0 auto 44px;
+  }
+  .scroll-hint {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 6px;
+    color: var(--text-soft); font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(7px)} }
+
+  /* DIVIDER */
+  .divider {
+    display: flex; align-items: center;
+    gap: 14px; max-width: 220px;
+    margin: 0 auto 52px;
+  }
+  .div-line { flex:1; height:.5px; background:var(--blush); }
+  .div-sym { color:var(--rose); font-size:13px; }
+
+  /* SECTION HEADING */
+  .sec-label {
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--rose); text-align: center; margin-bottom: 10px;
+  }
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 6vw, 40px);
+    font-weight: 300; color: var(--text-dark);
+    text-align: center; line-height: 1.2; margin-bottom: 10px;
+  }
+  .sec-title em { font-style: italic; color: var(--rose); }
+  .sec-sub {
+    font-size: 14px; font-weight: 300;
+    color: var(--text-soft); text-align: center;
+    letter-spacing: 0.04em; margin-bottom: 40px;
+  }
+
+  /* APOLOGY CARD */
+  .big-card {
+    background: white;
+    border: .5px solid var(--rose-light);
+    border-radius: 22px; padding: 48px 40px;
+    position: relative; overflow: hidden;
+    box-shadow: 0 4px 36px rgba(201,96,122,.07);
+    margin-bottom: 20px;
+  }
+  .big-card::before {
+    content: '❝';
+    position: absolute; top: 16px; left: 24px;
+    font-size: 72px;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--rose-light); line-height: 1;
+  }
+  .big-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 400;
+    color: var(--text-dark); margin-bottom: 20px; line-height: 1.25;
+  }
+  .big-card h2 em { color: var(--rose); font-style: italic; }
+  .big-card p {
+    font-size: 15px; font-weight: 300;
+    color: var(--text-mid); line-height: 1.92; margin-bottom: 14px;
+  }
+  .big-card p:last-child { margin-bottom: 0; }
+
+  /* RAW HEART SECTION */
+  .raw-bubble {
+    background: var(--rose-pale);
+    border-left: 3px solid var(--rose);
+    border-radius: 0 16px 16px 0;
+    padding: 22px 24px;
+    margin-bottom: 14px;
+    font-size: 15px; font-weight: 300;
+    color: var(--text-mid); line-height: 1.9;
+    font-style: italic;
+  }
+  .raw-bubble strong {
+    font-style: normal; font-weight: 500;
+    color: var(--rose);
+  }
+
+  /* QUOTE CARD */
+  .quote-card {
+    background: white;
+    border: .5px solid var(--blush);
+    border-radius: 18px; padding: 32px 28px;
+    text-align: center; margin-bottom: 16px;
+    box-shadow: 0 2px 18px rgba(201,96,122,.05);
+  }
+  .quote-card .q-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; color: var(--blush); line-height: .8;
+    display: block; margin-bottom: 10px;
+  }
+  .quote-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 300; font-style: italic;
+    color: var(--text-dark); line-height: 1.6;
+  }
+  .quote-card p em { color: var(--rose); font-style: normal; }
+  .quote-card .attrib {
+    font-size: 11px; font-weight: 400;
+    letter-spacing: 0.12em; color: var(--text-soft);
+    margin-top: 14px; display: block;
+    text-transform: uppercase;
+  }
+
+  /* ACCOUNTABILITY */
+  .acc-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .acc-list li {
+    display: flex; gap: 18px; align-items: flex-start;
+    padding: 22px 20px;
+    background: var(--rose-pale);
+    border-radius: 14px;
+    border-left: 3px solid var(--rose);
+    opacity: 0; transform: translateX(-20px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .acc-list li.visible { opacity:1; transform:translateX(0); }
+  .acc-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 300;
+    color: var(--rose); min-width: 28px; line-height: 1;
+  }
+  .acc-text h3 { font-size: 14px; font-weight: 500; color: var(--text-dark); margin-bottom: 5px; }
+  .acc-text p { font-size: 13px; font-weight: 300; color: var(--text-mid); line-height: 1.75; }
+
+  /* ANXIOUS ATTACHMENT */
+  .att-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 14px; margin-bottom: 32px;
+  }
+  @media(max-width:480px) {
+    .att-grid { grid-template-columns: 1fr; }
+    .big-card { padding: 32px 22px; }
+  }
+  .att-card {
+    background: white;
+    border: .5px solid var(--rose-light);
+    border-radius: 14px; padding: 22px 18px;
+    box-shadow: 0 2px 16px rgba(201,96,122,.05);
+  }
+  .att-card .ico { font-size: 22px; margin-bottom: 10px; }
+  .att-card h3 { font-size: 13px; font-weight: 500; color: var(--text-dark); margin-bottom: 7px; }
+  .att-card p { font-size: 13px; font-weight: 300; color: var(--text-mid); line-height: 1.75; }
+
+  /* TIPS SECTION */
+  .tips-intro {
+    background: white; border: .5px solid var(--rose-light);
+    border-radius: 18px; padding: 32px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 18px rgba(201,96,122,.05);
+  }
+  .tips-intro h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 400;
+    color: var(--rose); margin-bottom: 12px;
+  }
+  .tips-intro p {
+    font-size: 14px; font-weight: 300;
+    color: var(--text-mid); line-height: 1.85;
+  }
+  .tips-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media(max-width:480px){ .tips-grid{ grid-template-columns:1fr; } }
+  .tip-item {
+    background: var(--rose-pale);
+    border-radius: 12px; padding: 16px 16px;
+    display: flex; gap: 12px; align-items: flex-start;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .tip-item.visible { opacity:1; transform:translateY(0); }
+  .tip-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--rose);
+    min-width: 22px; font-weight: 300; line-height: 1;
+  }
+  .tip-text { font-size: 13px; font-weight: 300; color: var(--text-mid); line-height: 1.7; }
+
+  /* PROMISE */
+  .promise-quote {
+    border: .5px solid var(--blush); border-radius: 16px;
+    padding: 30px 26px; background: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px; font-weight: 300; font-style: italic;
+    color: var(--text-dark); line-height: 1.65;
+    max-width: 480px; margin: 0 auto 32px;
+    text-align: center;
+  }
+  .promise-quote span { color: var(--rose); }
+  .promise-p {
+    font-size: 15px; font-weight: 300;
+    color: var(--text-mid); line-height: 1.9;
+    margin-bottom: 18px; text-align: center;
+  }
+
+  /* FINAL */
+  .final { text-align: center; padding-bottom: 110px; }
+  .final-heart { font-size: 46px; animation: hb 1.4s ease-in-out infinite; display:block; margin-bottom:20px; }
+  .final h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px; font-weight: 300; font-style: italic;
+    color: var(--text-dark); margin-bottom: 10px;
+  }
+  .final p { font-size: 14px; font-weight: 300; color: var(--text-soft); letter-spacing: .08em; }
+
+  /* FADE ANIMATION */
+  .fade-up {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .fade-up.visible { opacity:1; transform:translateY(0); }
+
+  /* TAMIL HIGHLIGHT */
+  .tamil-note {
+    background: linear-gradient(135deg, #fff5f8 0%, var(--rose-pale) 100%);
+    border: .5px solid var(--blush); border-radius: 16px;
+    padding: 28px 26px; text-align: center; margin-top: 20px;
+  }
+  .tamil-note .big-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-style: italic;
+    color: var(--rose); margin-bottom: 8px; display: block;
+  }
+  .tamil-note p {
+    font-size: 13px; font-weight: 300;
+    color: var(--text-mid); line-height: 1.8;
+  }
+
+  /* SILENT TREATMENT NOTE */
+  .sos-card {
+    background: white; border-radius: 18px;
+    border: .5px solid var(--rose-light);
+    padding: 36px 32px; margin-bottom: 18px;
+    box-shadow: 0 3px 24px rgba(201,96,122,.07);
+  }
+  .sos-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 400;
+    color: var(--text-dark); margin-bottom: 18px; line-height: 1.3;
+  }
+  .sos-card h2 em { color: var(--rose); font-style: italic; }
+  .sos-card p {
+    font-size: 15px; font-weight: 300;
+    color: var(--text-mid); line-height: 1.92; margin-bottom: 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts-canvas" id="hc"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="bloom"><div class="icon">🌸</div></div>
+  <div class="eyebrow">From my heart — only for you, Chelo</div>
+  <h1>I'm <em>so sorry,</em><br>my love.</h1>
+  <p class="hero-sub">
+    Last night broke me too. I couldn't eat. I couldn't sleep.
+    I just kept waiting for one text from you.
+    Please read every word of this — I mean every single one.
+  </p>
+  <div class="scroll-hint">
+    <span>Read on</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- RAW FEELINGS -->
+<section class="section">
+  <div class="divider"><div class="div-line"></div><div class="div-sym">♡</div><div class="div-line"></div></div>
+  <p class="sec-label">What's in my heart right now</p>
+  <p class="sec-title fade-up">Everything I want to <em>say to you</em></p>
+  <p class="sec-sub fade-up">No filter. Just me.</p>
+
+  <div class="raw-bubble fade-up">
+    <strong>Chelo...</strong> you said you'll handle my anger, right? Where is that baby?
+    Just one video call last night would have changed everything. Just one.
+  </div>
+
+  <div class="raw-bubble fade-up">
+    Please don't be distant with me. Please don't give me the silent treatment.
+    That silence hurts me more than any fight ever could.
+    My mind runs wild when I don't hear from you.
+  </div>
+
+  <div class="raw-bubble fade-up">
+    <strong>Where will I go without you?</strong> You are my home. You are my peace.
+    You are my everything. Last night I couldn't even eat, couldn't even sleep —
+    I was just lying there waiting for a single text from you.
+  </div>
+
+  <div class="raw-bubble fade-up">
+    Just <strong>"pattu, chello — will sort it out"</strong> — that's all.
+    That's genuinely all it takes. Those few words would have fixed everything.
+    That one message would have made my whole world okay again.
+  </div>
+
+  <div class="raw-bubble fade-up">
+    The way I express things is wrong — I know that. My words come out harsh
+    when they shouldn't. But the feelings inside me? They are always, always true.
+    <strong>You know that, Chelo.</strong>
+  </div>
+
+  <div class="raw-bubble fade-up">
+    <strong>Yaru than kova padalae, Chelo.</strong> It's only because I love you this much.
+    Small things hurt me deeply — not because I'm weak, but because you matter
+    to me in a way no one else does.
+  </div>
+
+  <div class="tamil-note fade-up">
+    <span class="big-text">"Nan unkuda romba anxious attachment aita..."</span>
+    <p>
+      That's why even small things feel so heavy to me. When you go silent,
+      I feel abandoned — even if you don't mean it that way.
+      It's not your fault. It's something I'm working on inside myself.
+      But understanding it together will make us so much stronger, baby.
+    </p>
+  </div>
+</section>
+
+<!-- SILENT TREATMENT / PLEASE DON'T GO -->
+<section class="section">
+  <div class="divider"><div class="div-line"></div><div class="div-sym">✦</div><div class="div-line"></div></div>
+  <div class="sos-card fade-up">
+    <h2>Please don't be <em>distant</em> with me, baby.</h2>
+    <p>
+      When you go silent after a fight, my brain doesn't think
+      "she needs space." My brain thinks "she's leaving me."
+      That's the anxiety. That's the abandonment fear speaking.
+      I spiral so fast, Chelo — and I hate that about myself.
+    </p>
+    <p>
+      I'm not asking you to always be okay with what I do.
+      I'm asking you — please don't disappear on me.
+      Even a small "I need time, but I'm not going anywhere" would save me.
+    </p>
+    <p>
+      <strong style="color:var(--rose);">Lets fix this. A simple 5 minutes, Chelo. Just 5 minutes calm talk. That's all I need.</strong>
+    </p>
+  </div>
+
+  <!-- Quotes from images -->
+  <div class="quote-card fade-up">
+    <span class="q-mark">❝</span>
+    <p>Can we start over? Not by pretending nothing happened —
+    but by <em>learning from it together.</em> Let's let go of the pain
+    without letting go of each other.</p>
+  </div>
+
+  <div class="quote-card fade-up">
+    <span class="q-mark">❝</span>
+    <p>I would rather <em>try with you a million times</em> to get it right,
+    than to settle down with someone I will never love like I love you.</p>
+  </div>
+
+  <div class="quote-card fade-up">
+    <span class="q-mark">❝</span>
+    <p>True love is when you're hurting, confused, exhausted —
+    and your heart <em>still goes back to the same person</em> without hesitation.</p>
+    <span class="attrib">That person, for me, is always you.</span>
+  </div>
+</section>
+
+<!-- APOLOGY + ACCOUNTABILITY -->
+<section class="section">
+  <div class="divider"><div class="div-line"></div><div class="div-sym">♡</div><div class="div-line"></div></div>
+  <p class="sec-label">I take full responsibility</p>
+  <p class="sec-title fade-up">Where I went <em>wrong</em> — I own all of it.</p>
+  <p class="sec-sub fade-up">No deflecting. No "but you..." — just me being honest.</p>
+
+  <ul class="acc-list">
+    <li>
+      <span class="acc-num">01</span>
+      <div class="acc-text">
+        <h3>I let my anxiety speak instead of me</h3>
+        <p>Instead of saying "I'm scared, I need you" — I said things that pushed you away. My fear talked before my love could.</p>
+      </div>
+    </li>
+    <li>
+      <span class="acc-num">02</span>
+      <div class="acc-text">
+        <h3>I made you feel like you're walking on eggshells</h3>
+        <p>You should feel safe and free with me, not careful. Last night I failed at giving you that safety. I'm deeply sorry for that.</p>
+      </div>
+    </li>
+    <li>
+      <span class="acc-num">03</span>
+      <div class="acc-text">
+        <h3>I didn't control my words</h3>
+        <p>The feelings were real — but the way I expressed them wasn't fair. I need to work on how I communicate when I'm hurting.</p>
+      </div>
+    </li>
+    <li>
+      <span class="acc-num">04</span>
+      <div class="acc-text">
+        <h3>I put too much on you to fix my anxiety</h3>
+        <p>That's not fair. My healing is my responsibility. You deserve a partner who works on themselves — and I will.</p>
+      </div>
+    </li>
+    <li>
+      <span class="acc-num">05</span>
+      <div class="acc-text">
+        <h3>I am committed to being better — for you, for us</h3>
+        <p>This isn't just an apology. It's a promise to grow. I don't want to lose you, Chelo. I won't give up on us.</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- ANXIOUS ATTACHMENT -->
+<section class="section">
+  <div class="divider"><div class="div-line"></div><div class="div-sym">✦</div><div class="div-line"></div></div>
+  <div style="text-align:center;">
+    <span style="display:inline-block;background:var(--blush);color:var(--rose);font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:18px;">Please understand me, Chelo</span>
+  </div>
+  <p class="sec-title fade-up">What is <em>Anxious Attachment?</em></p>
+  <p class="sec-sub fade-up">This is why small things feel so big to me — I need you to know this.</p>
+
+  <div class="att-grid">
+    <div class="att-card fade-up">
+      <div class="ico">🧠</div>
+      <h3>What it is</h3>
+      <p>It's a deep fear of being abandoned or not being "enough." It comes from early experiences and it's not something I chose. It's how I learned to love.</p>
+    </div>
+    <div class="att-card fade-up">
+      <div class="ico">💭</div>
+      <h3>What it feels like</h3>
+      <p>When things feel even slightly off between us, my mind spirals to worst-case. "Is she upset? Am I losing her?" It's loud and exhausting, Chelo.</p>
+    </div>
+    <div class="att-card fade-up">
+      <div class="ico">⚡</div>
+      <h3>Why I react the way I do</h3>
+      <p>The fear triggers a panic inside me. Instead of calmly asking "are we okay?" I push or say the wrong things — trying to feel close to you again, the wrong way.</p>
+    </div>
+    <div class="att-card fade-up">
+      <div class="ico">🌱</div>
+      <h3>What I'm working on</h3>
+      <p>Learning to pause. To breathe. To say "I'm scared" instead of acting out. I'm working on this — because you and us are worth it.</p>
+    </div>
+  </div>
+
+  <div class="tips-intro fade-up">
+    <h3>If you love someone with anxious attachment, Chelo — here's what helps 💕</h3>
+    <p>
+      This isn't a rulebook — it's just a window into my world. Understanding this
+      doesn't mean walking on eggshells. It means we meet each other halfway.
+    </p>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-item">
+      <span class="tip-num">1</span>
+      <p class="tip-text">A simple "thinking of you" text can mean way more than you know</p>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">2</span>
+      <p class="tip-text">Say how you feel out loud — it helps calm my overthinking instantly</p>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">3</span>
+      <p class="tip-text">Share your day with me and care about mine too — that closeness matters</p>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">4</span>
+      <p class="tip-text">My anxiety isn't random — it's fear of losing someone I deeply love: you</p>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">5</span>
+      <p class="tip-text">Small, thoughtful things stick with me for a very long time</p>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">6</span>
+      <p class="tip-text">Don't let small issues drag on — my mind will spiral and run with it</p>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">7</span>
+      <p class="tip-text">Being consistent and showing up is literally what builds my trust</p>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">8</span>
+      <p class="tip-text">Reassurance may sound small to you — but to me it feels like safety</p>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">9</span>
+      <p class="tip-text">If plans change, communicate clearly — unexpected silence feels so heavy</p>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">10</span>
+      <p class="tip-text">Be gentle when I need clarity — not every question is meant to accuse you</p>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">11</span>
+      <p class="tip-text">When I open up, please don't call me "too much" for feeling deeply</p>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">12</span>
+      <p class="tip-text">When I withdraw, it's usually overwhelm — not rejection of you</p>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">13</span>
+      <p class="tip-text">Help me feel secure through your actions, not just your words</p>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">14</span>
+      <p class="tip-text">Surprise me every once in a while with little things — it means the world</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section class="section">
+  <div class="divider"><div class="div-line"></div><div class="div-sym">♡</div><div class="div-line"></div></div>
+  <p class="sec-label">My promise</p>
+  <p class="sec-title fade-up">I am <em>not giving up</em> on us, Chelo.</p>
+
+  <div class="promise-quote fade-up">
+    "I don't want a perfect relationship.<br>
+    I want <span>an honest one</span> — where we work through the hard parts
+    and come out so much closer on the other side."
+  </div>
+
+  <p class="promise-p fade-up">
+    I don't wanna lose you. I genuinely, truly, deeply — do not want to lose you.
+    You are my home. You are my calm. Even in my most anxious moments,
+    you are the person I want to run back to.
+  </p>
+
+  <p class="promise-p fade-up">
+    <strong style="color:var(--rose);">Lets talk, baby. Calmly. Just 5 minutes. Lets fix us.</strong>
+    That's all I'm asking. Not a perfect conversation —
+    just an honest one. Me and you.
+  </p>
+
+  <div class="tamil-note fade-up">
+    <span class="big-text">"I love you, Chelo. That has never changed." 🌸</span>
+    <p>
+      My anxiety made me act wrong. My words came out wrong.
+      But my love for you? That is the one thing that has always, always been right.
+      Please come back to me. Let's sort it out together.
+    </p>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="section final">
+  <span class="final-heart">💕</span>
+  <h2>Still yours. Always.</h2>
+  <p>With all my love — only for you, Chelo 🌸</p>
+</section>
+
+<script>
+  // Floating hearts
+  const hc = document.getElementById('hc');
+  const syms = ['♡','♥','❤','✿','✦','❁','·'];
+  for(let i=0;i<20;i++){
+    const h=document.createElement('div');
+    h.className='heart-particle';
+    h.textContent=syms[Math.floor(Math.random()*syms.length)];
+    h.style.left=Math.random()*100+'%';
+    h.style.fontSize=(9+Math.random()*11)+'px';
+    h.style.color=['#c9607a','#e8a0b0','#d4a96a','#f2d4db'][Math.floor(Math.random()*4)];
+    const dur=12+Math.random()*14;
+    h.style.animationDuration=dur+'s';
+    h.style.animationDelay=(Math.random()*16)+'s';
+    hc.appendChild(h);
+  }
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('visible');
+    });
+  },{threshold:0.12});
+
+  document.querySelectorAll('.fade-up,.acc-list li,.tip-item').forEach((el,i)=>{
+    obs.observe(el);
+  });
+
+  document.querySelectorAll('.acc-list li').forEach((li,i)=>{
+    li.style.transitionDelay=(i*0.1)+'s';
+  });
+  document.querySelectorAll('.tip-item').forEach((t,i)=>{
+    t.style.transitionDelay=(i*0.06)+'s';
+  });
+</script>
+
+<!-- ========== POTATO SORRY SECTION ========== -->
+<style>
+  /* SORRY TRIGGER BUTTON */
+  .sorry-trigger {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 60px 22px 100px; position: relative; z-index:1;
+  }
+  .sorry-trigger p {
+    font-size: 13px; font-weight: 300;
+    color: var(--text-soft); letter-spacing: .1em;
+    text-transform: uppercase; margin-bottom: 20px;
+    text-align: center;
+  }
+  .tap-btn {
+    background: var(--rose); color: white;
+    border: none; border-radius: 100px;
+    padding: 16px 40px; font-size: 17px;
+    font-family: 'Jost', sans-serif; font-weight: 500;
+    cursor: pointer; letter-spacing: .05em;
+    animation: wigglePop 1.8s ease-in-out infinite;
+    box-shadow: 0 8px 30px rgba(201,96,122,.35);
+  }
+  @keyframes wigglePop {
+    0%,100%{transform:scale(1) rotate(0deg)}
+    20%{transform:scale(1.07) rotate(-2deg)}
+    40%{transform:scale(1.07) rotate(2deg)}
+    60%{transform:scale(1.04) rotate(-1deg)}
+    80%{transform:scale(1.04) rotate(1deg)}
+  }
+
+  /* OVERLAY */
+  .potato-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 9000;
+    background: rgba(58,31,42,.55);
+    backdrop-filter: blur(4px);
+    align-items: flex-end; justify-content: center;
+  }
+  .potato-overlay.show { display: flex; }
+
+  /* POTATO POPUP SHEET */
+  .potato-sheet {
+    background: #fffaf8;
+    border-radius: 32px 32px 0 0;
+    padding: 40px 28px 52px;
+    width: 100%; max-width: 480px;
+    text-align: center;
+    animation: slideUp .45s cubic-bezier(.34,1.56,.64,1);
+    position: relative; overflow: visible;
+  }
+  @keyframes slideUp {
+    from{transform:translateY(100%);opacity:0}
+    to{transform:translateY(0);opacity:1}
+  }
+
+  /* POTATO CHARACTER */
+  .potato-wrap {
+    position: absolute;
+    top: -90px; left: 50%;
+    transform: translateX(-50%);
+    animation: potatoBounce 1s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes potatoBounce {
+    from{transform:translateX(-50%) translateY(-40px) scale(.6);opacity:0}
+    to{transform:translateX(-50%) translateY(0) scale(1);opacity:1}
+  }
+  .potato {
+    width: 90px; height: 100px;
+    position: relative;
+  }
+  .potato-body {
+    width: 90px; height: 100px;
+    background: #f5c842;
+    border-radius: 50% 50% 48% 52% / 54% 54% 46% 46%;
+    position: relative;
+    box-shadow: inset -6px -6px 0 rgba(0,0,0,.08), 0 6px 20px rgba(245,200,66,.4);
+    animation: potatoWobble 2.5s ease-in-out infinite;
+  }
+  @keyframes potatoWobble {
+    0%,100%{border-radius:50% 50% 48% 52% / 54% 54% 46% 46%}
+    33%{border-radius:48% 52% 50% 50% / 50% 50% 52% 48%}
+    66%{border-radius:52% 48% 52% 48% / 48% 52% 48% 52%}
+  }
+  .potato-eyes {
+    position: absolute; top: 34px;
+    width: 100%; display: flex;
+    justify-content: center; gap: 18px;
+  }
+  .potato-eye {
+    width: 12px; height: 14px;
+    background: #2d1a0e; border-radius: 50%;
+    position: relative;
+    animation: blink 3.5s ease-in-out infinite;
+  }
+  .potato-eye::after {
+    content:''; position:absolute;
+    top:2px; left:2px;
+    width:4px; height:4px;
+    background: white; border-radius: 50%;
+  }
+  @keyframes blink {
+    0%,90%,100%{transform:scaleY(1)}
+    95%{transform:scaleY(.1)}
+  }
+  .potato-blush {
+    position: absolute; top: 46px;
+    width: 100%; display: flex;
+    justify-content: center; gap: 28px;
+  }
+  .potato-blush span {
+    width: 14px; height: 8px;
+    background: #f08080; border-radius: 50%;
+    opacity: .6;
+  }
+  .potato-mouth {
+    position: absolute; bottom: 26px;
+    left: 50%; transform: translateX(-50%);
+    width: 22px; height: 10px;
+    border: 3px solid #2d1a0e;
+    border-top: none;
+    border-radius: 0 0 22px 22px;
+  }
+  .potato-hands {
+    position: absolute; top: 55px;
+    width: 120px; left: -15px;
+    display: flex; justify-content: space-between;
+  }
+  .potato-hand {
+    width: 18px; height: 18px;
+    background: #f5c842;
+    border-radius: 50%;
+    border: 3px solid rgba(0,0,0,.1);
+    animation: handWave 1s ease-in-out infinite alternate;
+  }
+  .potato-hand.right { animation-direction: alternate-reverse; }
+  @keyframes handWave {
+    from{transform:rotate(-20deg) translateY(0)}
+    to{transform:rotate(20deg) translateY(-4px)}
+  }
+  .potato-legs {
+    position:absolute; bottom:-14px;
+    left:50%; transform:translateX(-50%);
+    display:flex; gap:16px;
+  }
+  .potato-leg {
+    width:14px; height:18px;
+    background:#f5c842;
+    border-radius:0 0 8px 8px;
+    border: 2px solid rgba(0,0,0,.08);
+  }
+
+  /* SORRY MESSAGE */
+  .sorry-msg {
+    margin-top: 60px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 400;
+    color: #3a1f2a; line-height: 1.35;
+    min-height: 80px;
+    transition: opacity .3s ease;
+  }
+  .sorry-msg em { color: var(--rose); font-style: italic; }
+
+  /* YES/NO BUTTONS */
+  .sorry-btns {
+    display: flex; gap: 14px;
+    justify-content: center; margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .btn-yes {
+    background: var(--rose); color: white;
+    border: none; border-radius: 100px;
+    padding: 14px 44px; font-size: 18px;
+    font-family: 'Jost', sans-serif; font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(201,96,122,.35);
+    transition: transform .15s;
+  }
+  .btn-yes:active { transform: scale(.95); }
+
+  .btn-no {
+    background: white; color: var(--rose);
+    border: 2px solid var(--rose-light);
+    border-radius: 100px;
+    padding: 14px 36px; font-size: 16px;
+    font-family: 'Jost', sans-serif; font-weight: 400;
+    cursor: pointer;
+    transition: transform .2s ease, font-size .2s ease, padding .2s ease;
+  }
+
+  /* SUB TEXT */
+  .sorry-sub {
+    font-size: 13px; font-weight: 300;
+    color: var(--text-soft); margin-top: 12px;
+    min-height: 20px;
+  }
+
+  /* CELEBRATION OVERLAY */
+  .celeb-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 9500;
+    background: linear-gradient(160deg, #fff0f4 0%, #ffe8f0 50%, #fff5e0 100%);
+    flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 30px;
+    overflow: hidden;
+  }
+  .celeb-overlay.show { display: flex; }
+
+  /* CONFETTI */
+  .confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+    opacity: 0;
+  }
+  @keyframes confettiFall {
+    0%{transform:translateY(-60px) rotate(0deg);opacity:1}
+    100%{transform:translateY(110vh) rotate(720deg);opacity:0}
+  }
+
+  /* ANIME COUPLE */
+  .couple-wrap {
+    position: relative;
+    width: 200px; height: 200px;
+    margin: 0 auto 10px;
+    animation: couplePopIn .6s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes couplePopIn {
+    from{transform:scale(0) rotate(-10deg);opacity:0}
+    to{transform:scale(1) rotate(0deg);opacity:1}
+  }
+
+  /* Girl */
+  .anime-girl {
+    position: absolute;
+    left: 20px; bottom: 10px;
+  }
+  .girl-head {
+    width: 52px; height: 52px;
+    background: #f9d5a7; border-radius: 50%;
+    position: relative; margin: 0 auto;
+    border: 2px solid #e8b88a;
+  }
+  .girl-hair {
+    position: absolute; top: -8px; left: -4px;
+    width: 60px; height: 36px;
+    background: #5c2d0e; border-radius: 50% 50% 0 0;
+  }
+  .girl-hair::after {
+    content:''; position:absolute;
+    bottom:-14px; left:-2px;
+    width:20px; height:24px;
+    background:#5c2d0e; border-radius:0 0 8px 8px;
+  }
+  .girl-eye-l,.girl-eye-r {
+    position:absolute; top:22px;
+    width:8px; height:10px;
+    background:#2d1a0e; border-radius:50%;
+  }
+  .girl-eye-l{left:10px} .girl-eye-r{right:10px}
+  .girl-blush-l,.girl-blush-r{
+    position:absolute; top:28px;
+    width:10px; height:6px;
+    background:#f08080; border-radius:50%; opacity:.55;
+  }
+  .girl-blush-l{left:6px} .girl-blush-r{right:6px}
+  .girl-mouth {
+    position:absolute; bottom:10px; left:50%;
+    transform:translateX(-50%);
+    width:14px; height:7px;
+    border:2px solid #c0606a;
+    border-top:none; border-radius:0 0 14px 14px;
+  }
+  .girl-body {
+    width: 46px; height: 54px;
+    background: #ff9eb5; border-radius: 10px 10px 14px 14px;
+    margin: 2px auto 0;
+    position: relative;
+  }
+  .girl-dress-bow {
+    position:absolute; top:-2px; left:50%;
+    transform:translateX(-50%);
+    width:18px; height:10px;
+    background:#ff6b8a; border-radius:50%;
+  }
+
+  /* Boy */
+  .anime-boy {
+    position:absolute; right:20px; bottom:10px;
+  }
+  .boy-head {
+    width:52px; height:52px;
+    background:#f9d5a7; border-radius:50%;
+    position:relative; margin:0 auto;
+    border:2px solid #e8b88a;
+  }
+  .boy-hair {
+    position:absolute; top:-6px; left:-2px;
+    width:56px; height:28px;
+    background:#2d1a0e; border-radius:50% 50% 0 0;
+  }
+  .boy-eye-l,.boy-eye-r{
+    position:absolute; top:22px;
+    width:8px; height:10px;
+    background:#2d1a0e; border-radius:50%;
+  }
+  .boy-eye-l{left:10px} .boy-eye-r{right:10px}
+  .boy-blush-l,.boy-blush-r{
+    position:absolute; top:28px;
+    width:10px; height:6px;
+    background:#f08080; border-radius:50%; opacity:.45;
+  }
+  .boy-blush-l{left:6px} .boy-blush-r{right:6px}
+  .boy-mouth {
+    position:absolute; bottom:10px; left:50%;
+    transform:translateX(-50%);
+    width:12px; height:6px;
+    border:2px solid #a05050;
+    border-top:none; border-radius:0 0 12px 12px;
+  }
+  .boy-body {
+    width:48px; height:56px;
+    background:#6ba5e0; border-radius:10px 10px 14px 14px;
+    margin:2px auto 0;
+  }
+
+  /* Kiss hearts */
+  .kiss-heart {
+    position:absolute; top:30px; left:50%;
+    transform:translateX(-50%);
+    font-size:28px;
+    animation: kissFloat 1.2s ease-in-out infinite alternate;
+  }
+  @keyframes kissFloat{
+    from{transform:translateX(-50%) translateY(0) scale(1)}
+    to{transform:translateX(-50%) translateY(-12px) scale(1.2)}
+  }
+
+  .celeb-title {
+    font-family:'Cormorant Garamond',serif;
+    font-size:38px; font-weight:300;
+    color:var(--rose); margin:10px 0 8px;
+    animation: fadeSlideUp .7s .3s both;
+  }
+  .celeb-sub {
+    font-size:15px; font-weight:300;
+    color:var(--text-mid); line-height:1.8;
+    animation: fadeSlideUp .7s .5s both;
+  }
+  @keyframes fadeSlideUp{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  /* FINAL POTATO FROM TOP */
+  .top-potato-wrap {
+    position:fixed; top:-160px; left:50%;
+    transform:translateX(-50%);
+    z-index:9999; text-align:center;
+    transition: top 1s cubic-bezier(.34,1.4,.64,1);
+    pointer-events:none;
+  }
+  .top-potato-wrap.drop { top: 0; }
+  .top-potato-bubble {
+    background: white;
+    border: 2px solid var(--blush);
+    border-radius: 20px; padding: 12px 22px;
+    font-size: 17px; font-weight: 500;
+    color: var(--rose); margin-top: 8px;
+    box-shadow: 0 8px 30px rgba(201,96,122,.2);
+    white-space: nowrap;
+  }
+</style>
+
+<!-- Trigger -->
+<div class="sorry-trigger">
+  <p>scroll all the way down 🌸</p>
+  <button class="tap-btn" onclick="openSorry()">💌 One last thing for you, Chelo...</button>
+</div>
+
+<!-- Potato Overlay -->
+<div class="potato-overlay" id="potatoOverlay">
+  <div class="potato-sheet" id="potatoSheet">
+    <div class="potato-wrap">
+      <div class="potato">
+        <div class="potato-hands">
+          <div class="potato-hand left"></div>
+          <div class="potato-hand right"></div>
+        </div>
+        <div class="potato-body">
+          <div class="potato-eyes">
+            <div class="potato-eye"></div>
+            <div class="potato-eye"></div>
+          </div>
+          <div class="potato-blush">
+            <span></span><span></span>
+          </div>
+          <div class="potato-mouth"></div>
+        </div>
+        <div class="potato-legs">
+          <div class="potato-leg"></div>
+          <div class="potato-leg"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sorry-msg" id="sorryMsg">
+      Accept my sorry <em>Indhu ma</em> 🥺<br>
+      <span style="font-size:18px;">pliijjjjjjjj 🙏</span>
+    </div>
+    <div class="sorry-sub" id="sorrySub">just one click, baby... just one 🌸</div>
+
+    <div class="sorry-btns">
+      <button class="btn-yes" onclick="clickedYes()">Yes 💕</button>
+      <button class="btn-no" id="noBtn" onclick="clickedNo()">No</button>
+    </div>
+  </div>
+</div>
+
+<!-- Celebration Overlay -->
+<div class="celeb-overlay" id="celebOverlay">
+  <div class="couple-wrap">
+    <div class="kiss-heart">💋</div>
+    <div class="anime-girl">
+      <div class="girl-head">
+        <div class="girl-hair"></div>
+        <div class="girl-eye-l"></div>
+        <div class="girl-eye-r"></div>
+        <div class="girl-blush-l"></div>
+        <div class="girl-blush-r"></div>
+        <div class="girl-mouth"></div>
+      </div>
+      <div class="girl-body">
+        <div class="girl-dress-bow"></div>
+      </div>
+    </div>
+    <div class="anime-boy">
+      <div class="boy-head">
+        <div class="boy-hair"></div>
+        <div class="boy-eye-l"></div>
+        <div class="boy-eye-r"></div>
+        <div class="boy-blush-l"></div>
+        <div class="boy-blush-r"></div>
+        <div class="boy-mouth"></div>
+      </div>
+      <div class="boy-body"></div>
+    </div>
+  </div>
+  <div class="celeb-title">Yayyyyy! 🎉💕</div>
+  <div class="celeb-sub">
+    Thank you Chelo 🥺💕<br>
+    This is all I wanted, baby.<br>
+    <strong style="color:var(--rose);">I love you so much. Let's fix us. 🌸</strong>
+  </div>
+</div>
+
+<!-- Top Potato I Love You -->
+<div class="top-potato-wrap" id="topPotato">
+  <div class="potato" style="width:80px;height:90px;margin:0 auto;">
+    <div class="potato-body" style="width:80px;height:90px;">
+      <div class="potato-eyes"><div class="potato-eye"></div><div class="potato-eye"></div></div>
+      <div class="potato-blush"><span></span><span></span></div>
+      <div class="potato-mouth" style="bottom:20px;"></div>
+    </div>
+    <div class="potato-legs"><div class="potato-leg"></div><div class="potato-leg"></div></div>
+  </div>
+  <div class="top-potato-bubble">I love youuuuu pattu ma 💕🌸</div>
+</div>
+
+<script>
+const noMessages = [
+  { msg: `<em>En chello laa</em> 🥺<br><span style="font-size:17px;">plis click yes for me baby...</span>`, sub: `ennala vida mudiyalae chelo... 💔` },
+  { msg: `<em>En thango laa</em> 🥹<br><span style="font-size:17px;">plis click yes for me...</span>`, sub: `un kita than irukkaen ma... 🌸` },
+  { msg: `<em>En kannu laa</em> 💕<br><span style="font-size:17px;">plis click yes for me...</span>`, sub: `naan wait pannitu irukkaen ma... 🥺` },
+  { msg: `Una vitta yar iruka yenaku...<br><em>click yes please</em> 🙏`, sub: `un kita than naan irukkaen chelo 💕` },
+  { msg: `Ai enna olunga <em>yes</em> click pantu<br>mama ku kupdu 🥺<br><span style="font-size:15px;">summa no no click pannitu irukae...</span>`, sub: `mama waiting aa irukkaen chelo 🌸` },
+  { msg: `<em>Pattu ma en maa...</em><br>epdi pandre pothu ma enthe fight 🥺`, sub: `nan fight pannalae chelo... naan kovalae 💕` },
+  { msg: `<em>Pattu ma...</em><br>u shouldn't give up on me chelo 💔<br><span style="font-size:16px;">click yes please...</span>`, sub: `nan un kita irukkaen always chelo 🌸` }
+];
+
+let noCount = 0;
+let noSizes = [16,14,12,11,10,9,8];
+
+function openSorry() {
+  document.getElementById('potatoOverlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function clickedNo() {
+  const msg = noMessages[noCount % noMessages.length];
+  const sorryMsg = document.getElementById('sorryMsg');
+  const sorrySub = document.getElementById('sorrySub');
+  const noBtn = document.getElementById('noBtn');
+
+  sorryMsg.style.opacity = '0';
+  setTimeout(() => {
+    sorryMsg.innerHTML = msg.msg;
+    sorrySub.textContent = msg.sub;
+    sorryMsg.style.opacity = '1';
+  }, 280);
+
+  // Make No button shrink and run
+  const sz = noSizes[Math.min(noCount, noSizes.length - 1)];
+  noBtn.style.fontSize = sz + 'px';
+  noBtn.style.padding = '10px ' + (Math.max(10, 28 - noCount*3)) + 'px';
+
+  // Wobble the potato
+  const body = document.querySelector('.potato-body');
+  body.style.animation = 'none';
+  setTimeout(() => { body.style.animation = ''; }, 50);
+
+  noCount++;
+}
+
+function clickedYes() {
+  document.getElementById('potatoOverlay').classList.remove('show');
+  document.body.style.overflow = '';
+
+  const celeb = document.getElementById('celebOverlay');
+  celeb.classList.add('show');
+
+  // Confetti
+  const colors = ['#c9607a','#f7c5d0','#f5c842','#6ba5e0','#ff9eb5','#d4a96a','#a8d8a8'];
+  for(let i=0;i<80;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.left = Math.random()*100+'vw';
+    c.style.top = '-20px';
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.width = (6+Math.random()*10)+'px';
+    c.style.height = (6+Math.random()*10)+'px';
+    c.style.borderRadius = Math.random()>.5 ? '50%' : '2px';
+    c.style.animationDuration = (2+Math.random()*3)+'s';
+    c.style.animationDelay = (Math.random()*2)+'s';
+    celeb.appendChild(c);
+  }
+
+  // After 2.5s drop the potato from top
+  setTimeout(() => {
+    document.getElementById('topPotato').classList.add('drop');
+  }, 2500);
+}
+</script>
+</body>
+</html>
